@@ -2,6 +2,7 @@ package com.alwafa.absensi.presentation.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,9 +17,12 @@ import com.alwafa.absensi.presentation.theme.AppColors
 @Composable
 fun SettingsScreen(
     onBottomNavClick: (String) -> Unit,
-    bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
     profileName: String = "Admin Ma'had Alwafa",
     profileRole: String = "Operator Absensi Putra",
+    onOperatorsClick: () -> Unit = {},
+    onDeviceManagementClick: () -> Unit = {},
+    onBackupRestoreClick: () -> Unit = {},
+    onSyncClick: () -> Unit = {},
 ) {
     AppScreenScaffold(
         selectedRoute = AppRoutes.ADMIN_SETTINGS,
@@ -43,18 +47,20 @@ fun SettingsScreen(
             Text(text = "MAHAD-PUTRA-01", color = AppColors.AccentGreen)
         }
 
-        listOf(
-            "Ubah Password",
-            "Pengaturan Akun",
-            "Perangkat Saya",
-            "Backup & Restore",
-            "Tentang Aplikasi",
-            "Backup Data",
-            "Restore Data",
-            "Validasi Device",
-            "Keluar",
-        ).forEach { menu ->
-            AppInfoCard {
+        val menuActions = listOf(
+            "Pengaturan Akun" to {},
+            "Kelola Operator" to onOperatorsClick,
+            "Manajemen Device" to onDeviceManagementClick,
+            "Backup & Restore" to onBackupRestoreClick,
+            "Sync Data" to onSyncClick,
+            "Reset Perangkat" to onDeviceManagementClick,
+            "Tentang Aplikasi" to {},
+            "Keluar" to {},
+        )
+        menuActions.forEach { (menu, action) ->
+            AppInfoCard(
+                modifier = Modifier.clickable(onClick = action),
+            ) {
                 Row(horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
                         modifier = Modifier.weight(1f),

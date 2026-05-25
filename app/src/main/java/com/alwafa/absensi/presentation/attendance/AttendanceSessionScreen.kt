@@ -20,12 +20,16 @@ import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
 fun AttendanceSessionScreen(
+    onPresentListClick: () -> Unit,
+    onAbsentListClick: () -> Unit,
+    onManualAttendanceClick: () -> Unit,
+    onCloseSessionClick: () -> Unit,
     onBottomNavClick: (String) -> Unit,
     bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
 ) {
     val selectedRoute = when (bottomNavMode) {
-        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_ATTENDANCE_OPEN_SESSION
-        AppBottomNavMode.OPERATOR -> AppRoutes.OPERATOR_ATTENDANCE_OPEN_SESSION
+        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_DASHBOARD
+        AppBottomNavMode.OPERATOR -> AppRoutes.OPERATOR_ATTENDANCE_SESSION
     }
 
     AppScreenScaffold(
@@ -47,6 +51,7 @@ fun AttendanceSessionScreen(
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
             )
+            Text(text = "Status: Sesi Berjalan", color = AppColors.AccentGreen, fontWeight = FontWeight.SemiBold)
             Text(text = "05:00 - 06:00 | 24 Mei 2026", color = AppColors.TextSecondary)
             Text(
                 text = "MAHAD-PUTRA-01 - Terhubung",
@@ -60,6 +65,7 @@ fun AttendanceSessionScreen(
             AppStatCard("Belum Absen", "24", AppColors.WarningOrange, Modifier.weight(1f))
         }
         AppStatCard("Total Santri", "152", AppColors.Primary)
+        AppStatCard("Gagal/Manual", "8", AppColors.ErrorRed)
 
         AppInfoCard {
             Text(
@@ -71,12 +77,12 @@ fun AttendanceSessionScreen(
             Text(text = "05:42:18", color = AppColors.TextSecondary)
         }
 
-        AppPrimaryButton(text = "Daftar Hadir", onClick = {})
-        AppPrimaryButton(text = "Belum Absen", onClick = {})
-        AppPrimaryButton(text = "Absen Manual", onClick = {})
+        AppPrimaryButton(text = "Daftar Hadir", onClick = onPresentListClick)
+        AppPrimaryButton(text = "Belum Hadir", onClick = onAbsentListClick)
+        AppPrimaryButton(text = "Absen Manual", onClick = onManualAttendanceClick)
         OutlinedButton(
             border = BorderStroke(1.dp, AppColors.ErrorRed),
-            onClick = {},
+            onClick = onCloseSessionClick,
         ) {
             Text(text = "Tutup Sesi", color = AppColors.ErrorRed)
         }

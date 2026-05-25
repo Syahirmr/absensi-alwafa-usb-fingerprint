@@ -13,7 +13,7 @@ import com.alwafa.absensi.presentation.theme.AppColors
 @Composable
 fun OperatorAttendanceListScreen(onBottomNavClick: (String) -> Unit) {
     AppScreenScaffold(
-        selectedRoute = AppRoutes.OPERATOR_ATTENDANCE_LIST,
+        selectedRoute = AppRoutes.OPERATOR_ATTENDANCE_SESSION,
         onBottomNavClick = onBottomNavClick,
         bottomNavMode = AppBottomNavMode.OPERATOR,
     ) {

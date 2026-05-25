@@ -24,7 +24,7 @@ fun ReportScreen(
     bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
 ) {
     val selectedRoute = when (bottomNavMode) {
-        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_REPORT
+        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_REPORTS
         AppBottomNavMode.OPERATOR -> AppRoutes.OPERATOR_REPORT
     }
 

@@ -2,6 +2,7 @@ package com.alwafa.absensi.presentation.operator
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,7 +15,10 @@ import com.alwafa.absensi.presentation.navigation.AppRoutes
 import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
-fun OperatorProfileScreen(onBottomNavClick: (String) -> Unit) {
+fun OperatorProfileScreen(
+    onSyncClick: () -> Unit,
+    onBottomNavClick: (String) -> Unit,
+) {
     AppScreenScaffold(
         selectedRoute = AppRoutes.OPERATOR_PROFILE,
         onBottomNavClick = onBottomNavClick,
@@ -39,10 +43,17 @@ fun OperatorProfileScreen(onBottomNavClick: (String) -> Unit) {
         listOf(
             "Ubah PIN / Password",
             "Perangkat Terhubung",
+            "Sync Data",
             "Tentang Aplikasi",
             "Keluar",
         ).forEach { menu ->
-            AppInfoCard {
+            AppInfoCard(
+                modifier = Modifier.clickable {
+                    if (menu == "Sync Data") {
+                        onSyncClick()
+                    }
+                },
+            ) {
                 Row(horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
                         modifier = Modifier.weight(1f),

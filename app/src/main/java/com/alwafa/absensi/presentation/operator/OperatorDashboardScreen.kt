@@ -25,8 +25,11 @@ import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
 fun OperatorDashboardScreen(
-    onOpenSessionClick: () -> Unit,
+    onDeviceStatusClick: () -> Unit,
+    onActivitySelectClick: () -> Unit,
+    onSessionClick: () -> Unit,
     onReportClick: () -> Unit,
+    onSyncClick: () -> Unit,
     onProfileClick: () -> Unit,
     onBottomNavClick: (String) -> Unit,
 ) {
@@ -56,25 +59,32 @@ fun OperatorDashboardScreen(
         AppInfoCard {
             Text(text = "Perangkat Terhubung", color = AppColors.AccentGreen, fontWeight = FontWeight.Bold)
             Text(text = "MAHAD-PUTRA-01", color = AppColors.TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = "Device ID: USB-FP-001", color = AppColors.TextSecondary)
             Text(text = "Scope: Putra", color = AppColors.TextSecondary)
+            Text(text = "Status: Valid dan terhubung", color = AppColors.TextSecondary)
             Text(text = "Storage: 68% tersedia", color = AppColors.TextSecondary)
             Text(text = "Last sync: Hari ini, 04:45", color = AppColors.TextSecondary)
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppStatCard("Kegiatan", "3", AppColors.Primary, Modifier.weight(1f))
-            AppStatCard("Hadir", "128", AppColors.AccentGreen, Modifier.weight(1f))
+            AppStatCard("Kegiatan Berjalan", "1", AppColors.Primary, Modifier.weight(1f))
+            AppStatCard("Total Hadir", "128", AppColors.AccentGreen, Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppStatCard("Belum", "24", AppColors.WarningOrange, Modifier.weight(1f))
-            AppStatCard("Manual", "8", AppColors.ErrorRed, Modifier.weight(1f))
+            AppStatCard("Belum Hadir", "24", AppColors.WarningOrange, Modifier.weight(1f))
+            AppStatCard("Gagal/Manual", "8", AppColors.ErrorRed, Modifier.weight(1f))
         }
 
         Text(text = "Kegiatan Hari Ini", color = AppColors.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        OperatorActivityCard("Ngaji Subuh", "05:00 - 06:00", "Buka Sesi", onOpenSessionClick)
-        OperatorActivityCard("Ngaji Maghrib", "18:00 - 19:00", "Terjadwal", onOpenSessionClick)
-        OperatorActivityCard("Senam Mingguan", "06:30 - 07:15", "Daftar", onOpenSessionClick)
+        OperatorActivityCard("Ngaji Subuh", "05:00 - 06:00", "Pilih", onActivitySelectClick)
+        OperatorActivityCard("Ngaji Maghrib", "18:00 - 19:00", "Pilih", onActivitySelectClick)
+        OperatorActivityCard("Senam Mingguan", "06:30 - 07:15", "Pilih", onActivitySelectClick)
+        Text(text = "Aksi Utama", color = AppColors.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        OperatorActivityCard("Validasi Device", "Cek USB fingerprint sebelum absensi", "Buka", onDeviceStatusClick)
+        OperatorActivityCard("Pilih/Buka Sesi Absensi", "Mulai absensi kegiatan", "Buka", onActivitySelectClick)
+        OperatorActivityCard("Lihat Sesi Berjalan", "Monitoring scan saat ini", "Buka", onSessionClick)
         OperatorActivityCard("Laporan Hari Ini", "Ringkasan sementara", "Lihat", onReportClick)
+        OperatorActivityCard("Sync Data", "Sinkronisasi dummy saat online", "Buka", onSyncClick)
         OperatorActivityCard("Profil Operator", "Pengaturan akun", "Buka", onProfileClick)
     }
 }

@@ -18,7 +18,7 @@ fun AttendanceOpenSessionScreen(
     bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
 ) {
     val selectedRoute = when (bottomNavMode) {
-        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_ATTENDANCE_OPEN_SESSION
+        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_DASHBOARD
         AppBottomNavMode.OPERATOR -> AppRoutes.OPERATOR_ATTENDANCE_OPEN_SESSION
     }
 
@@ -34,7 +34,9 @@ fun AttendanceOpenSessionScreen(
             Text(text = "Waktu: 05:00 - 06:00", color = AppColors.TextSecondary)
             Text(text = "Tipe: Harian", color = AppColors.TextSecondary)
             Text(text = "Tanggal: 24 Mei 2026", color = AppColors.TextSecondary)
+            Text(text = "Peserta scope: Putra", color = AppColors.TextSecondary)
             Text(text = "Lokasi: Masjid Ma'had Alwafa", color = AppColors.TextSecondary)
+            Text(text = "Device scope: Putra", color = AppColors.TextSecondary)
         }
 
         AppInfoCard {

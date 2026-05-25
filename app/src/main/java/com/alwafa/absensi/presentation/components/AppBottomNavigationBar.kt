@@ -23,15 +23,15 @@ enum class AppBottomNavMode {
 private val adminBottomNavItems = listOf(
     BottomNavItem(AppRoutes.ADMIN_DASHBOARD, "Dashboard", "D"),
     BottomNavItem(AppRoutes.ADMIN_STUDENTS, "Santri", "S"),
-    BottomNavItem(AppRoutes.ADMIN_ATTENDANCE_OPEN_SESSION, "Absensi", "A"),
-    BottomNavItem(AppRoutes.ADMIN_REPORT, "Laporan", "L"),
+    BottomNavItem(AppRoutes.ADMIN_ACTIVITIES, "Kegiatan", "K"),
+    BottomNavItem(AppRoutes.ADMIN_REPORTS, "Laporan", "L"),
     BottomNavItem(AppRoutes.ADMIN_SETTINGS, "Pengaturan", "P"),
 )
 
 private val operatorBottomNavItems = listOf(
     BottomNavItem(AppRoutes.OPERATOR_DASHBOARD, "Beranda", "B"),
-    BottomNavItem(AppRoutes.OPERATOR_ATTENDANCE_OPEN_SESSION, "Absensi", "A"),
-    BottomNavItem(AppRoutes.OPERATOR_ATTENDANCE_LIST, "Daftar", "D"),
+    BottomNavItem(AppRoutes.OPERATOR_ACTIVITY_SELECT, "Absensi", "A"),
+    BottomNavItem(AppRoutes.OPERATOR_ATTENDANCE_SESSION, "Monitoring", "M"),
     BottomNavItem(AppRoutes.OPERATOR_REPORT, "Laporan", "L"),
     BottomNavItem(AppRoutes.OPERATOR_PROFILE, "Profil", "P"),
 )

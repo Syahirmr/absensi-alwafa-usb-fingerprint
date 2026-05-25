@@ -27,8 +27,11 @@ import com.alwafa.absensi.presentation.theme.AppColors
 fun DashboardScreen(
     onStudentsClick: () -> Unit,
     onActivitiesClick: () -> Unit,
-    onAttendanceClick: () -> Unit,
+    onOperatorsClick: () -> Unit,
     onReportsClick: () -> Unit,
+    onSyncClick: () -> Unit,
+    onDeviceManagementClick: () -> Unit,
+    onBackupRestoreClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onBottomNavClick: (String) -> Unit,
 ) {
@@ -81,19 +84,14 @@ fun DashboardScreen(
             Text(text = "Last sync: Hari ini, 04:45", color = AppColors.TextSecondary)
         }
 
-        Text(
-            text = "Ringkasan Hari Ini",
-            color = AppColors.TextPrimary,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-        )
+        Text(text = "Ringkasan Sistem", color = AppColors.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppStatCard("Kegiatan Berjalan", "2", AppColors.Primary, Modifier.weight(1f))
-            AppStatCard("Hadir", "128", AppColors.AccentGreen, Modifier.weight(1f))
+            AppStatCard("Santri Aktif", "152", AppColors.Primary, Modifier.weight(1f))
+            AppStatCard("Fingerprint", "139", AppColors.AccentGreen, Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppStatCard("Belum Absen", "24", AppColors.WarningOrange, Modifier.weight(1f))
-            AppStatCard("Gagal Scan", "3", AppColors.ErrorRed, Modifier.weight(1f))
+            AppStatCard("Kegiatan", "12", AppColors.WarningOrange, Modifier.weight(1f))
+            AppStatCard("Operator", "4", AppColors.ErrorRed, Modifier.weight(1f))
         }
 
         Text(
@@ -104,9 +102,13 @@ fun DashboardScreen(
         )
         DashboardActivityCard("Kelola Santri", "Data dan enrollment fingerprint", "Buka", onStudentsClick)
         DashboardActivityCard("Kelola Kegiatan", "Ngaji Subuh, Ngaji Maghrib, Kerja Bakti", "Buka", onActivitiesClick)
-        DashboardActivityCard("Buka Sesi Absensi", "Mulai sesi kegiatan berjalan", "Buka", onAttendanceClick)
+        DashboardActivityCard("Enrollment Fingerprint", "Mulai dari Detail Santri", "Kelola", onStudentsClick)
+        DashboardActivityCard("Kelola Operator", "Akun petugas dan hak akses", "Buka", onOperatorsClick)
         DashboardActivityCard("Laporan", "Rekap absensi dan export dummy", "Lihat", onReportsClick)
-        DashboardActivityCard("Pengaturan", "Akun, perangkat, backup & restore", "Buka", onSettingsClick)
+        DashboardActivityCard("Backup & Restore", "Cadangan data offline-first", "Buka", onBackupRestoreClick)
+        DashboardActivityCard("Manajemen Device", "Konfigurasi dan validasi perangkat", "Buka", onDeviceManagementClick)
+        DashboardActivityCard("Sync Data", "Sinkronisasi dummy", "Buka", onSyncClick)
+        DashboardActivityCard("Pengaturan", "Akun dan konfigurasi aplikasi", "Buka", onSettingsClick)
     }
 }
 
