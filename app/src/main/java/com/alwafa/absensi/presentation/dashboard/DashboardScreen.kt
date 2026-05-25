@@ -1,15 +1,26 @@
 package com.alwafa.absensi.presentation.dashboard
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.alwafa.absensi.presentation.components.AppInfoCard
+import com.alwafa.absensi.presentation.components.AppScreenScaffold
+import com.alwafa.absensi.presentation.components.AppStatCard
+import com.alwafa.absensi.presentation.navigation.AppRoutes
+import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
 fun DashboardScreen(
@@ -19,32 +30,105 @@ fun DashboardScreen(
     onReportsClick: () -> Unit,
     onSyncClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    onBottomNavClick: (String) -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    AppScreenScaffold(
+        selectedRoute = AppRoutes.DASHBOARD,
+        onBottomNavClick = onBottomNavClick,
     ) {
-        Text(text = "Dashboard")
-        DashboardButton(text = "Data Santri", onClick = onStudentsClick)
-        DashboardButton(text = "Kegiatan", onClick = onActivitiesClick)
-        DashboardButton(text = "Sesi Absensi", onClick = onAttendanceClick)
-        DashboardButton(text = "Laporan", onClick = onReportsClick)
-        DashboardButton(text = "Sinkronisasi", onClick = onSyncClick)
-        DashboardButton(text = "Pengaturan", onClick = onSettingsClick)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(AppColors.Primary, RoundedCornerShape(24.dp))
+                .padding(20.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Ma'had Alwafa",
+                    color = AppColors.Card,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "Assalamu'alaikum, Admin",
+                    color = AppColors.Card.copy(alpha = 0.9f),
+                )
+                Text(
+                    text = "Alwafa Attend",
+                    color = AppColors.Card.copy(alpha = 0.78f),
+                    fontSize = 13.sp,
+                )
+            }
+        }
+
+        AppInfoCard {
+            Text(
+                text = "Perangkat Terhubung",
+                color = AppColors.AccentGreen,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                modifier = Modifier.padding(top = 8.dp),
+                text = "MAHAD-PUTRA-01",
+                color = AppColors.TextPrimary,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(text = "Scope: Putra", color = AppColors.TextSecondary)
+            Text(text = "Storage: 68% tersedia", color = AppColors.TextSecondary)
+            Text(text = "Last sync: Hari ini, 04:45", color = AppColors.TextSecondary)
+        }
+
+        Text(
+            text = "Ringkasan Hari Ini",
+            color = AppColors.TextPrimary,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppStatCard("Kegiatan Berjalan", "2", AppColors.Primary, Modifier.weight(1f))
+            AppStatCard("Hadir", "128", AppColors.AccentGreen, Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppStatCard("Belum Absen", "24", AppColors.WarningOrange, Modifier.weight(1f))
+            AppStatCard("Gagal Scan", "3", AppColors.ErrorRed, Modifier.weight(1f))
+        }
+
+        Text(
+            text = "Kegiatan Hari Ini",
+            color = AppColors.TextPrimary,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        DashboardActivityCard("Ngaji Subuh", "05:00 - 06:00", "Berjalan", onAttendanceClick)
+        DashboardActivityCard("Ngaji Maghrib", "18:00 - 19:00", "Terjadwal", onActivitiesClick)
+        DashboardActivityCard("Senam Mingguan", "06:30 - 07:15", "Selesai", onActivitiesClick)
     }
 }
 
 @Composable
-private fun DashboardButton(
-    text: String,
+private fun DashboardActivityCard(
+    title: String,
+    time: String,
+    status: String,
     onClick: () -> Unit,
 ) {
-    Button(
+    Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = AppColors.Card),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         onClick = onClick,
     ) {
-        Text(text = text)
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = title, color = AppColors.TextPrimary, fontWeight = FontWeight.SemiBold)
+                Text(text = time, color = AppColors.TextSecondary)
+            }
+            Text(text = status, color = AppColors.Primary, fontWeight = FontWeight.SemiBold)
+        }
     }
 }

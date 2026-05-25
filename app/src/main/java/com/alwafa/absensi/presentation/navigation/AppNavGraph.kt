@@ -16,6 +16,11 @@ import com.alwafa.absensi.presentation.sync.SyncScreen
 @Composable
 fun AppNavGraph() {
     val navController = rememberNavController()
+    val onBottomNavClick: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            launchSingleTop = true
+        }
+    }
 
     NavHost(
         navController = navController,
@@ -40,25 +45,26 @@ fun AppNavGraph() {
                 onReportsClick = { navController.navigate(AppRoutes.REPORTS) },
                 onSyncClick = { navController.navigate(AppRoutes.SYNC) },
                 onSettingsClick = { navController.navigate(AppRoutes.SETTINGS) },
+                onBottomNavClick = onBottomNavClick,
             )
         }
         composable(AppRoutes.STUDENTS) {
-            StudentListScreen()
+            StudentListScreen(onBottomNavClick = onBottomNavClick)
         }
         composable(AppRoutes.ACTIVITIES) {
-            ActivityListScreen()
+            ActivityListScreen(onBottomNavClick = onBottomNavClick)
         }
         composable(AppRoutes.ATTENDANCE_SESSION) {
-            AttendanceSessionScreen()
+            AttendanceSessionScreen(onBottomNavClick = onBottomNavClick)
         }
         composable(AppRoutes.REPORTS) {
-            ReportScreen()
+            ReportScreen(onBottomNavClick = onBottomNavClick)
         }
         composable(AppRoutes.SYNC) {
             SyncScreen()
         }
         composable(AppRoutes.SETTINGS) {
-            SettingsScreen()
+            SettingsScreen(onBottomNavClick = onBottomNavClick)
         }
     }
 }
