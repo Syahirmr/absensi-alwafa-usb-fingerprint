@@ -6,10 +6,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -20,8 +25,15 @@ import com.alwafa.absensi.presentation.components.AppInfoCard
 import com.alwafa.absensi.presentation.components.AppPrimaryButton
 import com.alwafa.absensi.presentation.theme.AppColors
 
+enum class LoginRole {
+    OPERATOR,
+    ADMIN,
+}
+
 @Composable
-fun LoginScreen(onLoginClick: () -> Unit) {
+fun LoginScreen(onLoginClick: (LoginRole) -> Unit) {
+    var selectedRole by remember { mutableStateOf(LoginRole.OPERATOR) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -44,16 +56,53 @@ fun LoginScreen(onLoginClick: () -> Unit) {
 
         AppInfoCard {
             Text(
-                text = "Login Operator",
+                text = if (selectedRole == LoginRole.OPERATOR) "Login Operator" else "Login Admin",
                 color = AppColors.TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
                 modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
-                text = "Masuk sebagai admin Ma'had Alwafa",
+                text = "Pilih role untuk masuk ke prototype",
                 color = AppColors.TextSecondary,
             )
+
+            androidx.compose.foundation.layout.Row(
+                modifier = Modifier.padding(bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterChip(
+                    selected = selectedRole == LoginRole.OPERATOR,
+                    onClick = { selectedRole = LoginRole.OPERATOR },
+                    label = { Text(text = "Operator") },
+                )
+                FilterChip(
+                    selected = selectedRole == LoginRole.ADMIN,
+                    onClick = { selectedRole = LoginRole.ADMIN },
+                    label = { Text(text = "Admin") },
+                )
+            }
+
+            if (selectedRole == LoginRole.ADMIN) {
+                OutlinedTextField(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp),
+                    value = "",
+                    onValueChange = {},
+                    label = { Text(text = "Username / Email") },
+                    placeholder = { Text(text = "admin@alwafa.local") },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = AppColors.Card,
+                        unfocusedContainerColor = AppColors.Card,
+                        focusedIndicatorColor = AppColors.Primary,
+                        unfocusedIndicatorColor = AppColors.Border,
+                    ),
+                )
+            }
+
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = "",
@@ -73,7 +122,7 @@ fun LoginScreen(onLoginClick: () -> Unit) {
             AppPrimaryButton(
                 modifier = Modifier.padding(top = 16.dp),
                 text = "Masuk",
-                onClick = onLoginClick,
+                onClick = { onLoginClick(selectedRole) },
             )
         }
 

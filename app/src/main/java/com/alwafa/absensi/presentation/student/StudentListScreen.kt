@@ -3,23 +3,29 @@ package com.alwafa.absensi.presentation.student
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Text
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.alwafa.absensi.presentation.components.AppBottomNavMode
 import com.alwafa.absensi.presentation.components.AppInfoCard
 import com.alwafa.absensi.presentation.components.AppScreenScaffold
 import com.alwafa.absensi.presentation.navigation.AppRoutes
 import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
-fun StudentListScreen(onBottomNavClick: (String) -> Unit) {
+fun StudentListScreen(
+    onStudentClick: () -> Unit,
+    onBottomNavClick: (String) -> Unit,
+    bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
+) {
     val students = listOf(
         "Ahmad Fauzan" to "Kelas 7A - Fingerprint 2/2",
         "Muhammad Fikri" to "Kelas 8B - Fingerprint 1/2",
@@ -29,8 +35,9 @@ fun StudentListScreen(onBottomNavClick: (String) -> Unit) {
     )
 
     AppScreenScaffold(
-        selectedRoute = AppRoutes.STUDENTS,
+        selectedRoute = AppRoutes.ADMIN_STUDENTS,
         onBottomNavClick = onBottomNavClick,
+        bottomNavMode = bottomNavMode,
     ) {
         Row(horizontalArrangement = Arrangement.SpaceBetween) {
             Column(modifier = Modifier.weight(1f)) {
@@ -65,7 +72,9 @@ fun StudentListScreen(onBottomNavClick: (String) -> Unit) {
         }
 
         students.forEach { (name, description) ->
-            AppInfoCard {
+            AppInfoCard(
+                modifier = Modifier.clickable(onClick = onStudentClick),
+            ) {
                 Text(
                     text = name,
                     color = AppColors.TextPrimary,

@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.alwafa.absensi.presentation.components.AppBottomNavMode
 import com.alwafa.absensi.presentation.components.AppInfoCard
 import com.alwafa.absensi.presentation.components.AppPrimaryButton
 import com.alwafa.absensi.presentation.components.AppScreenScaffold
@@ -18,10 +19,19 @@ import com.alwafa.absensi.presentation.navigation.AppRoutes
 import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
-fun AttendanceSessionScreen(onBottomNavClick: (String) -> Unit) {
+fun AttendanceSessionScreen(
+    onBottomNavClick: (String) -> Unit,
+    bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
+) {
+    val selectedRoute = when (bottomNavMode) {
+        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_ATTENDANCE_OPEN_SESSION
+        AppBottomNavMode.OPERATOR -> AppRoutes.OPERATOR_ATTENDANCE_OPEN_SESSION
+    }
+
     AppScreenScaffold(
-        selectedRoute = AppRoutes.ATTENDANCE_SESSION,
+        selectedRoute = selectedRoute,
         onBottomNavClick = onBottomNavClick,
+        bottomNavMode = bottomNavMode,
     ) {
         Text(
             text = "Sesi Berjalan",
@@ -37,7 +47,7 @@ fun AttendanceSessionScreen(onBottomNavClick: (String) -> Unit) {
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
             )
-            Text(text = "05:00 - 06:00", color = AppColors.TextSecondary)
+            Text(text = "05:00 - 06:00 | 24 Mei 2026", color = AppColors.TextSecondary)
             Text(
                 text = "MAHAD-PUTRA-01 - Terhubung",
                 color = AppColors.AccentGreen,

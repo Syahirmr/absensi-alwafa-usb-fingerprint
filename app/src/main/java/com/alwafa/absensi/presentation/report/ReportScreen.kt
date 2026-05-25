@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.alwafa.absensi.presentation.components.AppBottomNavMode
 import com.alwafa.absensi.presentation.components.AppInfoCard
 import com.alwafa.absensi.presentation.components.AppPrimaryButton
 import com.alwafa.absensi.presentation.components.AppScreenScaffold
@@ -18,10 +19,19 @@ import com.alwafa.absensi.presentation.navigation.AppRoutes
 import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
-fun ReportScreen(onBottomNavClick: (String) -> Unit) {
+fun ReportScreen(
+    onBottomNavClick: (String) -> Unit,
+    bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
+) {
+    val selectedRoute = when (bottomNavMode) {
+        AppBottomNavMode.ADMIN -> AppRoutes.ADMIN_REPORT
+        AppBottomNavMode.OPERATOR -> AppRoutes.OPERATOR_REPORT
+    }
+
     AppScreenScaffold(
-        selectedRoute = AppRoutes.REPORTS,
+        selectedRoute = selectedRoute,
         onBottomNavClick = onBottomNavClick,
+        bottomNavMode = bottomNavMode,
     ) {
         Text(
             text = "Laporan Absensi",
@@ -70,6 +80,9 @@ fun ReportScreen(onBottomNavClick: (String) -> Unit) {
             ) {
                 Text(text = "Export Excel")
             }
+        }
+        OutlinedButton(onClick = {}) {
+            Text(text = "Export PDF")
         }
     }
 }

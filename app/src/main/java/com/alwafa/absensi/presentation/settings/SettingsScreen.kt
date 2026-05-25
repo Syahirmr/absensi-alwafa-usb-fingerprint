@@ -7,16 +7,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.alwafa.absensi.presentation.components.AppBottomNavMode
 import com.alwafa.absensi.presentation.components.AppInfoCard
 import com.alwafa.absensi.presentation.components.AppScreenScaffold
 import com.alwafa.absensi.presentation.navigation.AppRoutes
 import com.alwafa.absensi.presentation.theme.AppColors
 
 @Composable
-fun SettingsScreen(onBottomNavClick: (String) -> Unit) {
+fun SettingsScreen(
+    onBottomNavClick: (String) -> Unit,
+    bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
+    profileName: String = "Admin Ma'had Alwafa",
+    profileRole: String = "Operator Absensi Putra",
+) {
     AppScreenScaffold(
-        selectedRoute = AppRoutes.SETTINGS,
+        selectedRoute = AppRoutes.ADMIN_SETTINGS,
         onBottomNavClick = onBottomNavClick,
+        bottomNavMode = AppBottomNavMode.ADMIN,
     ) {
         Text(
             text = "Profil Saya",
@@ -27,12 +34,12 @@ fun SettingsScreen(onBottomNavClick: (String) -> Unit) {
 
         AppInfoCard {
             Text(
-                text = "Admin Ma'had Alwafa",
+                text = profileName,
                 color = AppColors.TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
             )
-            Text(text = "Operator Absensi Putra", color = AppColors.TextSecondary)
+            Text(text = profileRole, color = AppColors.TextSecondary)
             Text(text = "MAHAD-PUTRA-01", color = AppColors.AccentGreen)
         }
 
@@ -42,6 +49,9 @@ fun SettingsScreen(onBottomNavClick: (String) -> Unit) {
             "Perangkat Saya",
             "Backup & Restore",
             "Tentang Aplikasi",
+            "Backup Data",
+            "Restore Data",
+            "Validasi Device",
             "Keluar",
         ).forEach { menu ->
             AppInfoCard {

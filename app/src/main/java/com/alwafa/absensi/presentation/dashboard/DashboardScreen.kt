@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.alwafa.absensi.presentation.components.AppBottomNavMode
 import com.alwafa.absensi.presentation.components.AppInfoCard
 import com.alwafa.absensi.presentation.components.AppScreenScaffold
 import com.alwafa.absensi.presentation.components.AppStatCard
@@ -28,13 +29,13 @@ fun DashboardScreen(
     onActivitiesClick: () -> Unit,
     onAttendanceClick: () -> Unit,
     onReportsClick: () -> Unit,
-    onSyncClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onBottomNavClick: (String) -> Unit,
 ) {
     AppScreenScaffold(
-        selectedRoute = AppRoutes.DASHBOARD,
+        selectedRoute = AppRoutes.ADMIN_DASHBOARD,
         onBottomNavClick = onBottomNavClick,
+        bottomNavMode = AppBottomNavMode.ADMIN,
     ) {
         Box(
             modifier = Modifier
@@ -75,6 +76,7 @@ fun DashboardScreen(
                 fontWeight = FontWeight.SemiBold,
             )
             Text(text = "Scope: Putra", color = AppColors.TextSecondary)
+            Text(text = "Battery: 84%", color = AppColors.TextSecondary)
             Text(text = "Storage: 68% tersedia", color = AppColors.TextSecondary)
             Text(text = "Last sync: Hari ini, 04:45", color = AppColors.TextSecondary)
         }
@@ -95,14 +97,16 @@ fun DashboardScreen(
         }
 
         Text(
-            text = "Kegiatan Hari Ini",
+            text = "Menu Pengelolaan Admin",
             color = AppColors.TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
         )
-        DashboardActivityCard("Ngaji Subuh", "05:00 - 06:00", "Berjalan", onAttendanceClick)
-        DashboardActivityCard("Ngaji Maghrib", "18:00 - 19:00", "Terjadwal", onActivitiesClick)
-        DashboardActivityCard("Senam Mingguan", "06:30 - 07:15", "Selesai", onActivitiesClick)
+        DashboardActivityCard("Kelola Santri", "Data dan enrollment fingerprint", "Buka", onStudentsClick)
+        DashboardActivityCard("Kelola Kegiatan", "Ngaji Subuh, Ngaji Maghrib, Kerja Bakti", "Buka", onActivitiesClick)
+        DashboardActivityCard("Buka Sesi Absensi", "Mulai sesi kegiatan berjalan", "Buka", onAttendanceClick)
+        DashboardActivityCard("Laporan", "Rekap absensi dan export dummy", "Lihat", onReportsClick)
+        DashboardActivityCard("Pengaturan", "Akun, perangkat, backup & restore", "Buka", onSettingsClick)
     }
 }
 

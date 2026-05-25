@@ -15,19 +15,38 @@ private data class BottomNavItem(
     val marker: String,
 )
 
-private val bottomNavItems = listOf(
-    BottomNavItem(AppRoutes.DASHBOARD, "Dashboard", "D"),
-    BottomNavItem(AppRoutes.STUDENTS, "Santri", "S"),
-    BottomNavItem(AppRoutes.ATTENDANCE_SESSION, "Absensi", "A"),
-    BottomNavItem(AppRoutes.REPORTS, "Laporan", "L"),
-    BottomNavItem(AppRoutes.SETTINGS, "Pengaturan", "P"),
+enum class AppBottomNavMode {
+    ADMIN,
+    OPERATOR,
+}
+
+private val adminBottomNavItems = listOf(
+    BottomNavItem(AppRoutes.ADMIN_DASHBOARD, "Dashboard", "D"),
+    BottomNavItem(AppRoutes.ADMIN_STUDENTS, "Santri", "S"),
+    BottomNavItem(AppRoutes.ADMIN_ATTENDANCE_OPEN_SESSION, "Absensi", "A"),
+    BottomNavItem(AppRoutes.ADMIN_REPORT, "Laporan", "L"),
+    BottomNavItem(AppRoutes.ADMIN_SETTINGS, "Pengaturan", "P"),
+)
+
+private val operatorBottomNavItems = listOf(
+    BottomNavItem(AppRoutes.OPERATOR_DASHBOARD, "Beranda", "B"),
+    BottomNavItem(AppRoutes.OPERATOR_ATTENDANCE_OPEN_SESSION, "Absensi", "A"),
+    BottomNavItem(AppRoutes.OPERATOR_ATTENDANCE_LIST, "Daftar", "D"),
+    BottomNavItem(AppRoutes.OPERATOR_REPORT, "Laporan", "L"),
+    BottomNavItem(AppRoutes.OPERATOR_PROFILE, "Profil", "P"),
 )
 
 @Composable
 fun AppBottomNavigationBar(
     selectedRoute: String,
     onNavigate: (String) -> Unit,
+    mode: AppBottomNavMode = AppBottomNavMode.ADMIN,
 ) {
+    val bottomNavItems = when (mode) {
+        AppBottomNavMode.ADMIN -> adminBottomNavItems
+        AppBottomNavMode.OPERATOR -> operatorBottomNavItems
+    }
+
     NavigationBar(containerColor = AppColors.Card) {
         bottomNavItems.forEach { item ->
             NavigationBarItem(

@@ -28,7 +28,7 @@ fun ActivityListScreen(onBottomNavClick: (String) -> Unit) {
     )
 
     AppScreenScaffold(
-        selectedRoute = AppRoutes.DASHBOARD,
+        selectedRoute = AppRoutes.ADMIN_DASHBOARD,
         onBottomNavClick = onBottomNavClick,
     ) {
         Row(horizontalArrangement = Arrangement.SpaceBetween) {

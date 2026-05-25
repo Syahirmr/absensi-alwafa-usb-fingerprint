@@ -20,6 +20,7 @@ fun AppScreenScaffold(
     onBottomNavClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     showBottomBar: Boolean = true,
+    bottomNavMode: AppBottomNavMode = AppBottomNavMode.ADMIN,
     contentPadding: PaddingValues = PaddingValues(16.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -31,6 +32,7 @@ fun AppScreenScaffold(
                 AppBottomNavigationBar(
                     selectedRoute = selectedRoute,
                     onNavigate = onBottomNavClick,
+                    mode = bottomNavMode,
                 )
             }
         },
